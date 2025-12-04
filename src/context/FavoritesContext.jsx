@@ -1,7 +1,8 @@
-import React, { createContext, useState, useContext, useEffect } from "react";
+import { createContext, useState, useContext, useEffect } from "react";
 import apiService from "../services/apiService";
 import { useAuth } from "./AuthContext";
 
+// Create Favorites Context
 const FavoritesContext = createContext();
 
 export const useFavorites = () => {
@@ -26,6 +27,7 @@ export const FavoritesProvider = ({ children }) => {
     }
   }, [isAuthenticated]);
 
+  // Load favorites from API
   const loadFavorites = async () => {
     try {
       const data = await apiService.getFavorites();

@@ -1,28 +1,43 @@
+import axios from "axios";
+
 const API_BASE_URL =
   import.meta.env.VITE_API_BASE_URL || "http://localhost:8080/api";
 
+// Create axios instance for auth
+const axiosInstance = axios.create({
+  baseURL: API_BASE_URL,
+  headers: {
+    "Content-Type": "application/json",
+  },
+});
+
 const authService = {
   login: async (username, password) => {
-    const response = await fetch(`${API_BASE_URL}/auth/login`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ username, password }),
-    });
-    if (!response.ok) throw new Error("Login failed");
-    const data = await response.json();
-    localStorage.setItem("token", data.token);
-    localStorage.setItem("user", JSON.stringify(data));
-    return data;
+    try {
+      const response = await axiosInstance.post("/auth/login", {
+        username,
+        password,
+      });
+      const data = response.data;
+      localStorage.setItem("token", data.token);
+      localStorage.setItem("user", JSON.stringify(data));
+      return data;
+    } catch (error) {
+      throw new Error("Login failed");
+    }
   },
 
   register: async (username, email, password) => {
-    const response = await fetch(`${API_BASE_URL}/auth/register`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ username, email, password }),
-    });
-    if (!response.ok) throw new Error("Registration failed");
-    return response.json();
+    try {
+      const response = await axiosInstance.post("/auth/register", {
+        username,
+        email,
+        password,
+      });
+      return response.data;
+    } catch (error) {
+      throw new Error("Registration failed");
+    }
   },
 
   logout: () => {
