@@ -4,6 +4,7 @@ import authService from "../services/authService";
 // Create Auth Context
 const AuthContext = createContext();
 
+// Custom hook to use the AuthContext - prevent misuse
 export const useAuth = () => {
   const context = useContext(AuthContext);
   if (!context) {
